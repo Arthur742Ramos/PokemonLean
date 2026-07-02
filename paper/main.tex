@@ -599,7 +599,7 @@ In a bimatrix game with approximately-constant-sum but not exactly constant-sum 
 
 We also verify a symmetric Nash equilibrium on the constant-sum symmetrization $S_{ij} = (M_{ij} + 1000 - M_{ji})/2$ (Table~\ref{tab:symmetric}), with game value exactly 500.
 
-\begin{lstlisting}[caption={Machine-checked symmetric Nash equilibrium of the constant-sum symmetrization.},label={lst:symnash}]
+\begin{lstlisting}[caption={Symmetric Nash equilibrium of the constant-sum game.},label={lst:symnash}]
 theorem symmetric_nash_equilibrium_verified :
   NashEquilibrium symMetaGame
     symNashStrategy symNashStrategy
@@ -783,6 +783,7 @@ Table~\ref{tab:assurance} summarizes assurance levels.
 \caption{\revised{Assurance levels by theorem category, with exact counts from the artifact ($2{,}627$ theorems total). \emph{Kernel} = fully re-checked by Lean's trusted kernel; \emph{Compiler} = trusts native code generation (\texttt{native\_decide}). Counts are reproducible by grepping the published sources.}}
 \label{tab:assurance}
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccl@{}}
 \toprule
 \textbf{Category} & \textbf{Count} & \textbf{Level} & \textbf{Tactics} \\
