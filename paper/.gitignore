@@ -1,0 +1,17 @@
+# LaTeX build intermediates (regenerated on every build).
+# Note: *.pdf and *.bbl are intentionally NOT ignored — the built paper
+# (main.pdf) and the bibliography (main.bbl) are required for submission.
+*.aux
+*.log
+*.blg
+*.out
+*.vtc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Editor lock files (e.g. LibreOffice/Word)
+.~lock.*#
