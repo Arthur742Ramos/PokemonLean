@@ -76,6 +76,15 @@ revised PDF.
   certificate. We also replaced a stale supplementary results file that reported
   the superseded ($A{=}M,B{=}M^\top$) model with a corrected enumeration
   (\texttt{enumerate\_symmetric\_nash.py}) consistent with the paper.
+\item \textbf{Citation-integrity and Swiss-model correction.} During final
+  proofreading we found that two draft references could not be verified against
+  Crossref, publisher tables of contents, DBLP, or author publication records:
+  the former Swiss-pairing citation and a purported card-game formalization paper.
+  We removed both, corrected the affected real bibliographic records, and
+  re-audited every entry against authoritative sources. The Swiss discussion is
+  now self-contained and states the exact limitation of its i.i.d.\ binomial
+  proxy; no proof, dataset, or headline numerical result depends on either removed
+  citation.
 \end{enumerate}
 
 \hrulefill
@@ -141,10 +150,12 @@ headline conclusion rests only on (a).
 familiarity caveat should be brought to the foreground, especially the abstract
 and conclusion.}
 \resp Done. The abstract now states that ``suboptimal'' is relative to a
-single-match payoff model omitting Swiss and consistency incentives; the
-conclusion repeats this; and Sec.~X (``Strategic objective mismatch'') spells out
-that a player may rationally choose an in-model-suboptimal deck for Swiss
-consistency, familiarity/misplay-risk, event stability, or card access.
+single-match payoff model omitting actual pairing paths, draws, tie-breakers, and
+private utility components; the conclusion repeats this; and Sec.~X
+(``Strategic objective mismatch'') spells out that a player may rationally choose
+an in-model-suboptimal deck because of familiarity/misplay risk, event stability,
+or card access. It also notes that actual Swiss pairings can matter without
+claiming a generic ``consistency incentive'' that our model does not establish.
 
 \cmt{(5) The empirical scope is narrow (three-week window, top-14, third-party
 pipeline); present the work as a methodological case study.}
@@ -195,13 +206,14 @@ work given a matrix; step (i) dominates and scales with rule complexity. A fresh
 archetype set within the same game is the ${\sim}200$-line marginal case.
 
 \cmt{3. (VIII) How does the Swiss objective specifically influence the analysis?}
-\resp Sec.~VIII now explains that our Nash/replicator results optimize a
-single-match criterion, whereas Swiss qualification optimizes a \emph{threshold}
-functional $P(\text{X--2})$ over eight rounds. Because the threshold is sensitive
-to outcome \emph{variance}, not only the mean, it re-weights the single-match
-equilibrium toward consistent decks for strong contenders near the cut-line,
-which can rationalize a portion of the observed ``suboptimal'' play. We mark a
-full Swiss-utility equilibrium as future work.
+\resp Sec.~VIII now gives the exact answer under the model we can justify.
+For eight independent rounds with a fixed match-win probability $p_m$, it derives
+$Q(p_m)=P(\text{X--2 or better})=28p_m^6-48p_m^7+21p_m^8$ and
+$Q'(p_m)=168p_m^5(1-p_m)^2>0$ on $(0,1)$. Thus this idealized threshold
+transform preserves the single-match deck ranking rather than re-weighting it
+toward lower-variance decks. We now state explicitly that record-based pairings,
+draws, tie-breakers, and deck-specific opponent paths require a richer
+tournament-state model and leave that analysis to future work.
 
 \cmt{4. (II) Wilson intervals and perturbations make the method a hybrid,
 complementary to Monte Carlo, rather than orthogonal.}
@@ -279,12 +291,13 @@ equilibrium withstands micro-level payoff uncertainty (Sec.~VI-A).}
 \resp Added a paragraph to Sec.~VI-A. We make two points. First, the load-bearing
 claim is \emph{not} knife-edge: Dragapult's $40.4$\textperthousand{} gap tolerates
 $\approx 20$\textperthousand{} of entrywise perturbation, several times the
-$\pm 1.8$--$9$\textperthousand{} Wilson sampling error. Second, noise is precisely
-why we anchor on the symmetric profile: asymmetric equilibria of a
-near-constant-sum game are highly sensitive to matrix drift, whereas the symmetric
-(maximin) strategy is the self-correcting focal point that stochastic,
-quantal-response play converges toward; the sensitivity analysis ($>96\%$ core
-inclusion) is its empirical signature.
+$\pm 1.8$--$9$\textperthousand{} Wilson sampling error. Second, we report the
+symmetric profile as a canonical benchmark whose coordinates can be compared
+across perturbed matrices; exact asymmetric supports can change under matrix
+drift. We no longer claim that quantal-response play converges to this Nash
+profile: quantal response supplies a distinct model of stochastic choice, while
+our robustness evidence comes from the explicit perturbation and bootstrap
+analyses ($>96\%$ core inclusion).
 
 \cmt{Minor \#1. The \texttt{GrimssnarlFroslass} identifier typo; state explicitly
 that it is a benign string-matching artifact.}

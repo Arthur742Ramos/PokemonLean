@@ -29,11 +29,13 @@ L.~de~Moura and S.~Ullrich, ``The {Lean} 4 theorem prover and programming
 \bibitem{trainerhill2026}
 {Trainer Hill}, ``Pok{\'e}mon tcg tournament metagame aggregates,''
   \url{https://www.trainerhill.com}, 2026, aggregates Limitless TCG tournament
-  results; accessed: 2026-02-20.
+  results; accessed: 2026-02-20. The extracted source snapshot is deposited at
+  IEEE DataPort, doi: 10.21227/vty8-p429.
 
 \bibitem{limitless2024}
 {Limitless TCG}, ``Limitless tcg tournament platform,''
-  \url{https://limitlesstcg.com}, 2024, accessed: 2026-02-20.
+  \url{https://limitlesstcg.com}, 2024, accessed: 2026-02-20; archived at
+  \url{https://web.archive.org/web/20260709023845/https://limitlesstcg.com/}.
 
 \bibitem{shannon1950chess}
 C.~E. Shannon, ``Programming a computer for playing chess,'' \emph{The London,
@@ -42,8 +44,8 @@ C.~E. Shannon, ``Programming a computer for playing chess,'' \emph{The London,
 
 \bibitem{schaefer1978complexity}
 T.~J. Schaefer, ``On the complexity of some two-person perfect-information
-  games,'' in \emph{Proc.\ 8th ACM Symp.\ Theory of Computing (STOC)}, 1978,
-  pp. 216--225.
+  games,'' \emph{Journal of Computer and System Sciences}, vol.~16, no.~2, pp.
+  185--225, 1978.
 
 \bibitem{fraenkel1981chess}
 A.~S. Fraenkel and D.~Lichtenstein, ``Computing a perfect strategy for $n
@@ -86,28 +88,30 @@ C.~D. Ward and P.~I. Cowling, ``{M}onte {C}arlo search applied to card
   Computational Intelligence and Games}, 2009, pp. 9--16.
 
 \bibitem{santos2017monte}
-A.~Santos, P.~Barros, and M.~Arag\~ao, ``{M}onte {C}arlo tree search
+A.~Santos, P.~A. Santos, and F.~S. Melo, ``{M}onte {C}arlo tree search
   experiments in {H}earthstone,'' in \emph{Proc.\ IEEE Conf.\ Computational
   Intelligence and Games (CIG)}, 2017, pp. 272--279.
 
 \bibitem{zhang2017deck}
-S.~Zhang and M.~Buro, ``Improving {H}earthstone {AI} by combining {MCTS} and
-  supervised learning algorithms,'' in \emph{Proc.\ AAAI Conf.\ Artificial
-  Intelligence and Interactive Digital Entertainment (AIIDE)}, 2017, pp.
-  68--74.
-
-\bibitem{bjorke2017deckbuilding}
-M.~Bj{\o}rke and D.~Fludal, ``Deckbuilding in {Magic: The Gathering} using a
-  genetic algorithm,'' in \emph{Proceedings of NISK}, 2017.
+S.~Zhang and M.~Buro, ``Improving {H}earthstone {AI} by learning high-level
+  rollout policies and bucketing chance node events,'' in \emph{2017 {IEEE}
+  Conference on Computational Intelligence and Games ({CIG})}, 2017, pp.
+  309--316.
 
 \bibitem{dockhorn2019hearthstone}
-T.~Dockhorn \emph{et~al.}, ``Introducing the hearthstone-{AI} competition,''
+A.~Dockhorn and S.~Mostaghim, ``Introducing the hearthstone-{AI} competition,''
   \emph{arXiv preprint arXiv:1906.04238}, 2019.
 
 \bibitem{kowalski2020summon}
 J.~Kowalski and R.~Miernik, ``Summarizing strategy card game {AI}
   competition,'' in \emph{2023 {IEEE} Conference on Games ({CoG})}, 2023, pp.
   1--8.
+
+\bibitem{bjorke2017deckbuilding}
+S.~J. Bj{\o}rke and K.~A. Fludal, ``Deckbuilding in {Magic: The Gathering}
+  using a genetic algorithm,'' Master's thesis, Norwegian University of Science
+  and Technology (NTNU), 2017, available:
+  \url{https://hdl.handle.net/11250/2462429}.
 
 \bibitem{gonthier2008four}
 G.~Gonthier, ``Formal proof --- the four-color theorem,'' \emph{Notices of the
@@ -131,11 +135,6 @@ T.~Hales, M.~Adams, G.~Bauer, T.~D. Dang, J.~Harrison, H.~Le~Truong,
   J.~Urban, K.~Vu, and R.~Zumkeller, ``A formal proof of the kepler
   conjecture,'' \emph{Forum of Mathematics, Pi}, vol.~5, p.~e2, 2017.
 
-\bibitem{li2023card}
-X.~Li, J.~Parsert, and C.~Eisenhofer, ``Towards formal verification of card
-  game mechanics,'' in \emph{Proc.\ Workshop on Verification of Digital Systems
-  (VDS)}, 2023, extended abstract.
-
 \bibitem{smith1973logic}
 J.~M. Smith and G.~R. Price, ``The logic of animal conflict,'' \emph{Nature},
   vol. 246, pp. 15--18, 1973.
@@ -152,12 +151,14 @@ J.~W. Weibull, \emph{Evolutionary Game Theory}.\hskip 1em plus 0.5em minus
 \bibitem{ptcg_rules}
 {The Pok\'emon Company International}, ``Pok\'emon trading card game --- rules
   \& resources,'' \url{https://www.pokemon.com/us/pokemon-tcg/rules}, 2024,
-  accessed: 2026-02-20.
+  accessed: 2026-02-20; archived at
+  \url{https://web.archive.org/web/20260417061158/https://www.pokemon.com/us/pokemon-tcg/rules}.
 
 \bibitem{playpokemon2024rules}
-------, ``Play pok{\'e}mon tournament rules {\mbox{handbook}},''
+------, ``Play pok{\'e}mon tournament rules and resources,''
   \url{https://www.pokemon.com/us/play-pokemon/about/tournaments-rules-and-resources},
-  2024, accessed: 2026-02-20.
+  2024, accessed: 2026-02-20; archived at
+  \url{https://web.archive.org/web/20260701150029/https://www.pokemon.com/us/play-pokemon/about/tournaments-rules-and-resources}.
 
 \bibitem{Wilson1927}
 E.~B. Wilson, ``Probable inference, the law of succession, and statistical
@@ -202,16 +203,6 @@ J.~F. Nash, ``Equilibrium points in $n$-person games,'' \emph{Proceedings of
 J.~von Neumann, ``{Zur Theorie der Gesellschaftsspiele},'' \emph{Mathematische
   Annalen}, vol. 100, no.~1, pp. 295--320, 1928.
 
-\bibitem{glickman1999parameter}
-M.~E. Glickman, ``Parameter estimation in large dynamic paired comparison
-  experiments,'' \emph{Journal of the Royal Statistical Society: Series C
-  (Applied Statistics)}, vol.~48, no.~3, pp. 377--394, 1999.
-
-\bibitem{herbrich2007trueskill}
-R.~Herbrich, T.~Minka, and T.~Graepel, ``{TrueSkill}: A {Bayesian} skill rating
-  system,'' in \emph{Advances in Neural Information Processing Systems},
-  vol.~19.\hskip 1em plus 0.5em minus 0.4em\relax MIT Press, 2007.
-
 \bibitem{Hofbauer1998}
 J.~Hofbauer and K.~Sigmund, \emph{Evolutionary Games and Population
   Dynamics}.\hskip 1em plus 0.5em minus 0.4em\relax Cambridge University Press,
@@ -220,11 +211,6 @@ J.~Hofbauer and K.~Sigmund, \emph{Evolutionary Games and Population
 \bibitem{Sandholm2010}
 W.~H. Sandholm, \emph{Population Games and Evolutionary Dynamics}.\hskip 1em
   plus 0.5em minus 0.4em\relax MIT Press, 2010.
-
-\bibitem{romero2022swiss}
-O.~Romero and I.~Millet, ``Analysis of swiss-system tournament pairings,''
-  \emph{Journal of Quantitative Analysis in Sports}, vol.~18, no.~3, pp.
-  213--229, 2022.
 
 \bibitem{ramos2026pokemondata}
 A.~F. Ramos and T.~Soria, ``Formally verified {Pok\'emon} {TCG} metagame

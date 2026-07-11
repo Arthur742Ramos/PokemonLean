@@ -68,7 +68,7 @@ The headline game-theoretic results (Nash equilibrium, replicator dynamics, and 
 The artifact spans approximately 31{,}900 lines, 87 files, and 2{,}627 theorems---of which roughly 200 directly verify empirical claims---with no \texttt{sorry}, \texttt{admit}, or custom axioms.
 Analyzing Trainer Hill data (January--February 2026, 50+ player events) over 14 archetypes and their full pairwise matchup matrix, we prove a \emph{popularity paradox}: the most played deck (Dragapult, 15.5\% share) has only 46.7\% expected win rate, while Grimmsnarl (5.1\% share) achieves 52.7\%.
 A machine-checked Nash equilibrium of the raw game assigns Dragapult 0\% weight; exhaustive enumeration over all $2^{14}-1$ subsets confirms a unique symmetric Nash equilibrium of the constant-sum symmetrization (seven-deck support), against whose mix Dragapult falls \revised{40.4\,permil} below the game value.
-\revised{This gap is strict, so in the symmetrization complementary slackness excludes Dragapult from \emph{every} equilibrium---symmetric or asymmetric---and the raw-game equilibria concur, although ``suboptimal'' remains relative to a single-match payoff model that omits Swiss and consistency incentives.}
+\revised{This gap is strict, so in the symmetrization complementary slackness excludes Dragapult from \emph{every} equilibrium---symmetric or asymmetric---and the raw-game equilibria concur, although ``suboptimal'' remains relative to a single-match payoff model that omits actual Swiss pairing paths, draws, tie-breakers, player familiarity, and card access.}
 Single-step replicator dynamics on the \emph{full 14-deck game} indicate downward fitness pressure on Dragapult, upward pressure on Grimmsnarl, and strongest extinction pressure on Alakazam.
 A 10{,}000-iteration sensitivity analysis confirms qualitative stability: core support decks appear in $>$96\% of resampled equilibria.
 \revised{The primary contribution is methodological---a reproducible case study} showing how formal verification \revised{can turn} qualitative metagame narratives into machine-checkable, \revised{re-runnable} strategic science.
@@ -90,7 +90,7 @@ By encoding game semantics in Lean~4~\cite{moura2021lean} and proving strategic 
 (i)~data representation and ingestion,
 (ii)~expected-value computations over the field,
 (iii)~machine-checked Nash-equilibrium computation and full 14-deck replicator dynamics, and
-(iv)~tournament-objective transforms (Bo3, Swiss).
+(iv)~tournament transforms (Bo3 amplification and idealized Swiss record counts).
 \revised{Figure~\ref{fig:pipeline} shows how an untrusted discovery layer and the trusted Lean verifier interact; Table~\ref{tab:notation} collects notation.}
 
 Our empirical foundation is Trainer Hill metagame data~\cite{trainerhill2026,limitless2024} for 50+ player tournaments from January~29 to February~19, 2026.
@@ -99,7 +99,7 @@ The paper makes four contributions:
 (1)~a machine-checked bridge from type-effectiveness rules to empirical matchup outcomes (Section~\ref{subsec:typealignment});
 (2)~verified expected-value computations revealing a popularity paradox;
 (3)~machine-checked Nash equilibrium and replicator dynamics over the full 14-deck game; and
-(4)~verified best-of-three and Swiss-relevant tournament transforms.
+(4)~verified best-of-three transforms and idealized eight-round Swiss record counts.
 
 While the headline popularity paradox could be computed in a spreadsheet, the formal verification methodology provides three distinct advantages.
 First, \textbf{compositional guarantees}: the Nash equilibrium certification checks best-response conditions for all 14 strategies simultaneously, a 196-cell verification that is error-prone by hand.
@@ -126,7 +126,8 @@ Formal reasoning has transformed analysis in several strategic domains, from Sha
 TCGs are harder in a different way: their compositional card interactions and exception-heavy textual semantics increase the risk of silent modeling errors, which a proof assistant mitigates by forcing explicit treatment of definitions and invariants.
 
 \textbf{AI and metagame analysis in card games.}
-Prior card-game AI work has emphasized in-game decision quality via Monte Carlo methods~\cite{cowling2012information,ward2009monte,santos2017monte,zhang2017deck} and deckbuilding optimization~\cite{bjorke2017deckbuilding,dockhorn2019hearthstone,kowalski2020summon}.
+Prior card-game AI work has emphasized in-game decision quality via Monte Carlo methods~\cite{cowling2012information,ward2009monte,santos2017monte,zhang2017deck} and competition-oriented benchmarking and analysis~\cite{dockhorn2019hearthstone,kowalski2020summon}.
+Deck construction has also been studied with evolutionary optimization~\cite{bjorke2017deckbuilding}.
 That line of work targets a different question from ours: how should a player choose a deck before round one, given a population distribution and matchup matrix?
 Our approach is best read not as a competitor to these empirical methods but as a \revised{\emph{hybrid}: we treat metagame analysis as theorem proving over empirical constants, while the inputs and robustness checks are explicitly statistical.
 Wilson intervals quantify per-cell sampling uncertainty and a $10{,}000$-iteration Monte~Carlo resampling stress-tests the equilibrium (Sections~\ref{sec:data},~\ref{sec:nash}); the formal layer then certifies exact best-response and dynamics claims over each point-estimate or resampled matrix.
@@ -134,7 +135,7 @@ Formal verification is thus complementary to, not independent of, Monte~Carlo-st
 
 \textbf{Theorem proving for rule systems.}
 Lean~4~\cite{moura2021lean} combines expressive dependent types with efficient decision procedures, and large collaborative libraries demonstrate the maturity of this ecosystem~\cite{gonthier2008four,Avigad2007,mathlib2020,hales2017kepler}.
-Related work has explored formalization of card-game rule systems in proof assistants~\cite{li2023card}; our work differs by coupling rule formalization to a complete, real matchup matrix and then pushing through equilibrium and dynamics claims.
+Our work couples a proof-assistant formalization of card-game rules to a complete, real matchup matrix and then pushes through equilibrium and dynamics claims.
 
 \textbf{Evolutionary perspectives.}
 Replicator dynamics~\cite{smith1973logic,taylor1978evolutionary,weibull1997evolutionary} provide a natural lens for metagame adaptation.
@@ -331,7 +332,7 @@ $x_i,f_i,\bar f$ & replicator share, fitness, and mean fitness \\
 $\dot{x}_i$ & replicator flow $x_i(f_i-\bar f)$ \\
 $\tilde{p}$ & Wilson-adjusted proportion (Sec.~\ref{sec:data}) \\
 $P_{\mathrm{Bo3}}$ & best-of-three match win prob.\ $3p^2-2p^3$ \\
-$P(\text{X--2})$ & Swiss cut-line (qualification) probability \\
+$P(\text{X--2})$ & i.i.d. eight-round cut-line proxy \\
 \textperthousand & per-thousand scale; $500\,\textperthousand{}=50\%$ \\
 \bottomrule
 \end{tabular}
@@ -549,8 +550,9 @@ This separation between proven payoff statements and behavioral interpretation d
 The empirical matrix is not a set of exact scalars but a noisy estimate: micro-level list configuration (``teching'') and execution variance perturb every entry.
 Two points follow.
 First, our \emph{load-bearing} claim is noise-robust by design: Dragapult's $40.4$\textperthousand{} best-response gap tolerates an entrywise perturbation of ${\approx}20$\textperthousand{} (Section~\ref{sec:threats}), comfortably exceeding the ${\pm}1.8$--$9$\textperthousand{} Wilson sampling error, so the exclusion does not rest on a knife-edge.
-Second, noise is precisely why we anchor on the \emph{symmetric} profile: asymmetric equilibria of a near-constant-sum game are highly sensitive to matrix drift---their exact supports can evaporate under small perturbations---whereas the symmetric (maximin) strategy is the self-correcting focal point that stochastic, quantal-response play converges toward~\cite{mckelvey1995quantal}.
-The symmetric equilibrium is thus not merely a mathematical convenience but the noise-robust object, and the sensitivity analysis (core decks in $>$96\% of resampled equilibria) is its empirical signature.}
+Second, noise is why we report the \emph{symmetric} profile as a canonical benchmark: exact asymmetric supports can change under matrix drift, whereas one symmetric profile can be compared consistently across resampled matrices.
+Quantal-response equilibrium provides a distinct model of stochastic choice~\cite{mckelvey1995quantal}; we do not claim that noisy play converges to the Nash profile reported here.
+The robustness evidence comes instead from the explicit sensitivity analysis, in which the core decks appear in $>$96\% of resampled equilibria.}
 
 %======================================================================
 \section{Nash Equilibrium and Metagame Dynamics}\label{sec:nash}
@@ -561,9 +563,10 @@ Existence of Nash equilibria is guaranteed by Nash's theorem~\cite{nash1950equil
 The empirical matrix is approximately constant-sum (deviations arise from the tie convention); verification uses saddle-point conditions checked for both players independently, which does not require the zero-sum assumption.
 Candidate equilibrium weights were obtained via Python's \texttt{scipy.optimize.linprog}; Lean independently verifies best-response conditions for all 14 pure strategies, so the discovery tool is untrusted.
 
-This two-player view approximates head-to-head tournament matches but does not capture Swiss-system incentives, where consistency may outweigh expected value~\cite{glickman1999parameter,herbrich2007trueskill}.
-Under a risk-averse Swiss objective (maximizing probability of reaching X-2 or better), equilibrium weight shifts toward decks with consistent, if modest, win rates.
-We treat this as a modeling limitation: the analysis below targets a single-match competitive benchmark, not a full Swiss-utility optimum.
+\revised{This two-player view approximates a head-to-head tournament match but not a full event path.
+Under the simplifying assumption of eight independent rounds with a fixed field-average Bo3 win probability $p_m$, the probability of reaching X--2 or better is a strictly increasing transform of $p_m$ (Section~\ref{sec:tournament}); it therefore preserves the single-match deck ranking rather than shifting equilibrium weight.
+Actual Swiss events violate this proxy because opponents are paired by evolving records and qualification can depend on draws, tie-breakers, and deck-specific opponent paths.
+We therefore interpret the analysis as a single-match benchmark and leave a pairing-aware tournament utility model to future work.}
 
 \begin{lstlisting}[caption={Machine-checked Nash equilibrium of the raw $14\times14$ game.},label={lst:realnash}]
 -- NashEquilibrium.lean
@@ -748,16 +751,14 @@ Dragapult vs Charizard Noctowl & 64.1\% & 70.6\% \\
 
 Large single-game edges become very hard to overcome in match play, increasing the value of targeted counter slots.
 
-Swiss tournaments further reward consistency: for an eight-round event with an X--2 qualification target and field-level Bo3 win probability $p_m$, the cut-line probability is
-$P(\text{X--2 or better}) = \sum_{k=6}^{8} \binom{8}{k} p_m^k (1-p_m)^{8-k}$.
-Registration should combine projected field shares, weighted expected WR, and stress tests on the largest counter-edges rather than rely on average EV alone.
+To obtain an idealized qualification proxy, assume eight independent rounds, no draws, and a constant field-average Bo3 win probability $p_m$.
+Then
+$Q(p_m)=P(\text{X--2 or better})=\sum_{k=6}^{8} \binom{8}{k} p_m^k (1-p_m)^{8-k}$.
+This binomial tail is not a model of record-based pairings or tie-breakers.
 
-\revised{This Swiss objective changes the meta-analysis in a specific, non-linear way.
-Our Nash and replicator results optimize a \emph{single-match} criterion---expected Bo3 win rate against the field---whereas Swiss qualification optimizes the threshold functional $P(\text{X--2 or better})$ over eight rounds~\cite{romero2022swiss}.
-Because the cut-line probability is steep near the qualifying $p_m$, small mean-WR edges compound across rounds, reinforcing the value of the highest-expected-WR decks the equilibrium identifies.
-But because it is a \emph{threshold} rather than a linear functional, it is sensitive to the \emph{variance} of round outcomes, not only their mean: for a strong deck near the cut-line, polarized matchup spreads (a mix of near-auto-wins and near-auto-losses) raise the risk of a disqualifying second loss, so consistency is rewarded; for a below-average deck the same volatility may be the only route over the line.
-The Swiss objective therefore re-weights the single-match equilibrium in a deck-specific way that our linear payoff model does not capture, and can rationalize a portion of the ``suboptimal'' play we observe.
-We treat the equilibrium as the single-match benchmark and a full Swiss-utility (mean--variance or direct cut-probability) equilibrium as future work.}
+\revised{Expanding gives $Q(p_m)=28p_m^6-48p_m^7+21p_m^8$, hence $Q'(p_m)=168p_m^5(1-p_m)^2>0$ for $0<p_m<1$.
+Under this i.i.d. fixed-$p_m$ proxy, maximizing expected Bo3 win rate and maximizing X--2 probability therefore induce the same deck ordering: the nonlinear transform changes the size of an edge, not the equilibrium support, and does not by itself imply a separate preference for lower-variance decks.
+Pairing by evolving records, draws, tie-breakers, and deck-specific opponent paths could change that ranking, but those mechanisms require a tournament-state model that we leave to future work.}
 
 %======================================================================
 \section{Formalization Methodology}\label{sec:methodology}
@@ -826,7 +827,7 @@ The Lean pipeline adds that linkage and fails loudly when any claim drifts from 
 
 Updating the analysis for a new tournament window requires changing only \texttt{RealMetagame.lean} (${\sim}$200 lines); all downstream theorems either re-verify automatically or fail with precise error locations.
 \revised{The \emph{fixed} cost of standing up the framework for a new game or a fresh archetype set is, by contrast, substantial, and we make concrete what it entails.
-Porting to a new game requires (i)~encoding the rule semantics relevant to the strategic layer (type/interaction chart, legality predicate, prize and turn structure)---the bulk of the 32K lines and the only part needing genuine domain modeling; (ii)~defining the archetype enumeration and a matchup-matrix ingestion path; and (iii)~reusing the game-theoretic harness (Nash best-response, replicator, Bo3 and Swiss transforms) essentially unchanged, since it is parameterized over an abstract \texttt{FiniteGame}.
+Porting to a new game requires (i)~encoding the rule semantics relevant to the strategic layer (type/interaction chart, legality predicate, prize and turn structure)---the bulk of the 32K lines and the only part needing genuine domain modeling; (ii)~defining the archetype enumeration and a matchup-matrix ingestion path; and (iii)~reusing the game-theoretic harness (Nash best-response, replicator, Bo3 transforms, and idealized Swiss record counts) essentially unchanged, since it is parameterized over an abstract \texttt{FiniteGame}.
 Steps~(ii)--(iii) are on the order of days given a matrix, whereas step~(i) dominates and scales with rule complexity; adapting to a \emph{fresh archetype set within the same game} is the ${\sim}$200-line marginal case above.
 The reusable game-theory core is thus the durable asset, and the per-domain rule encoding is the fixed cost.}
 During development, the best-response certification failed several times due to data-entry errors in the 14$\times$14 matchup matrix (swapped row/column indices, copy-paste duplication of a row).
@@ -901,7 +902,7 @@ Based on competitive experience and available tournament analytics, within-event
 \textbf{Strategic objective mismatch.}
 Players optimize mixed objectives (comfort, risk tolerance, card access); observed non-equilibrium play can be rational under private utility functions.
 \revised{Our ``suboptimal'' terminology is strictly relative to the two-player single-match payoff model: it means below-equilibrium expected win rate against the modeled field, \emph{not} that choosing Dragapult is irrational.
-A player may rationally prefer a deck that is suboptimal in our sense because of Swiss-format consistency incentives, familiarity and reduced misplay risk, stability across a long sideboard-free event, or limited card access---none of which our payoff model captures.
+A player may rationally prefer a deck that is suboptimal in our sense because of familiarity and reduced misplay risk, stability across a long sideboard-free event, or limited card access; actual Swiss pairing paths, draws, and tie-breakers may also matter, and none of these mechanisms is represented in our payoff model.
 We foreground this qualification in the abstract and conclusion to avoid overstating the normative force of ``suboptimal.''}
 
 \revised{With these limitations explicit, we read the contribution as a methodological case study---a demonstration of how to make competitive-metagame claims machine-checkable for one well-instrumented format and window---rather than a universal claim about the Pok\'emon metagame in general.
