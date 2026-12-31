@@ -82,7 +82,7 @@ By encoding game semantics in Lean~4~\cite{moura2021lean} and proving strategic 
 (i)~data representation and ingestion,
 (ii)~expected-value computations over the field,
 (iii)~machine-checked Nash-equilibrium computation and full 14-deck replicator dynamics, and
-(iv)~tournament-objective transforms (Bo3, Swiss).
+(iv)~tournament transforms (Bo3 amplification and idealized Swiss record counts).
 
 Our empirical foundation is Trainer Hill metagame data~\cite{trainerhill2026,limitless2024} for 50+ player tournaments from January~29 to February~19, 2026.
 We model the top 14 archetypes and their full pairwise matchup matrix.
@@ -90,7 +90,7 @@ The paper makes four contributions:
 (1)~a machine-checked bridge from type-effectiveness rules to empirical matchup outcomes (Section~\ref{subsec:typealignment});
 (2)~verified expected-value computations revealing a popularity paradox;
 (3)~machine-checked Nash equilibrium and replicator dynamics over the full 14-deck game; and
-(4)~verified best-of-three and Swiss-relevant tournament transforms.
+(4)~verified best-of-three transforms and idealized eight-round Swiss record counts.
 
 While the headline popularity paradox could be computed in a spreadsheet, the formal verification methodology provides three distinct advantages.
 First, \textbf{compositional guarantees}: the Nash equilibrium certification checks best-response conditions for all 14 strategies simultaneously, a 196-cell verification that is error-prone by hand.
@@ -117,13 +117,14 @@ Formal reasoning has transformed analysis in several strategic domains, from Sha
 TCGs are harder in a different way: their compositional card interactions and exception-heavy textual semantics increase the risk of silent modeling errors, which a proof assistant mitigates by forcing explicit treatment of definitions and invariants.
 
 \textbf{AI and metagame analysis in card games.}
-Prior card-game AI work has emphasized in-game decision quality via Monte Carlo methods~\cite{cowling2012information,ward2009monte,santos2017monte,zhang2017deck} and deckbuilding optimization~\cite{bjorke2017deckbuilding,dockhorn2019hearthstone,kowalski2020summon}.
+Prior card-game AI work has emphasized in-game decision quality via Monte Carlo methods~\cite{cowling2012information,ward2009monte,santos2017monte,zhang2017deck} and competition-oriented benchmarking and analysis~\cite{dockhorn2019hearthstone,kowalski2020summon}.
+Deck construction has also been studied with evolutionary optimization~\cite{bjorke2017deckbuilding}.
 That line of work is orthogonal to our question: how should a player choose a deck before round one, given a population distribution and matchup matrix?
 Our approach fills this gap by treating metagame analysis as theorem proving over empirical constants.
 
 \textbf{Theorem proving for rule systems.}
 Lean~4~\cite{moura2021lean} combines expressive dependent types with efficient decision procedures, and large collaborative libraries demonstrate the maturity of this ecosystem~\cite{gonthier2008four,Avigad2007,mathlib2020,hales2017kepler}.
-Related work has explored formalization of card-game rule systems in proof assistants~\cite{li2023card}; our work differs by coupling rule formalization to a complete, real matchup matrix and then pushing through equilibrium and dynamics claims.
+Our work couples a proof-assistant formalization of card-game rules to a complete, real matchup matrix and then pushes through equilibrium and dynamics claims.
 
 \textbf{Evolutionary perspectives.}
 Replicator dynamics~\cite{smith1973logic,taylor1978evolutionary,weibull1997evolutionary} provide a natural lens for metagame adaptation.
@@ -464,9 +465,10 @@ Existence of Nash equilibria is guaranteed by Nash's theorem~\cite{nash1950equil
 The empirical matrix is approximately constant-sum (deviations arise from the tie convention); verification uses saddle-point conditions checked for both players independently, which does not require the zero-sum assumption.
 Candidate equilibrium weights were obtained via Python's \texttt{scipy.optimize.linprog}; Lean independently verifies best-response conditions for all 14 pure strategies, so the discovery tool is untrusted.
 
-This two-player view approximates head-to-head tournament matches but does not capture Swiss-system incentives, where consistency may outweigh expected value~\cite{glickman1999parameter,herbrich2007trueskill}.
-Under a risk-averse Swiss objective (maximizing probability of reaching X-2 or better), equilibrium weight shifts toward decks with consistent, if modest, win rates.
-We treat this as a modeling limitation: the analysis below targets a single-match competitive benchmark, not a full Swiss-utility optimum.
+This two-player view approximates a head-to-head tournament match but not a full event path.
+Under the simplifying assumption of eight independent rounds with a fixed field-average Bo3 win probability $p_m$, the probability of reaching X--2 or better is a strictly increasing transform of $p_m$ (Section~\ref{sec:tournament}); it therefore preserves the single-match deck ranking rather than shifting equilibrium weight.
+Actual Swiss events violate this proxy because opponents are paired by evolving records and qualification can depend on draws, tie-breakers, and deck-specific opponent paths.
+We therefore interpret the analysis as a single-match benchmark and leave a pairing-aware tournament utility model to future work.
 
 \begin{lstlisting}
 -- NashEquilibrium.lean
@@ -630,9 +632,13 @@ Dragapult vs Charizard Noctowl & 64.1\% & 70.6\% \\
 
 Large single-game edges become very hard to overcome in match play, increasing the value of targeted counter slots.
 
-Swiss tournaments further reward consistency: for an eight-round event with an X--2 qualification target and field-level Bo3 win probability $p_m$, the cut-line probability is
-$P(\text{X--2 or better}) = \sum_{k=6}^{8} \binom{8}{k} p_m^k (1-p_m)^{8-k}$.
-Registration should combine projected field shares, weighted expected WR, and stress tests on the largest counter-edges rather than rely on average EV alone.
+To obtain an idealized qualification proxy, assume eight independent rounds, no draws, and a constant field-average Bo3 win probability $p_m$.
+Then
+$Q(p_m)=P(\text{X--2 or better})=\sum_{k=6}^{8} \binom{8}{k} p_m^k (1-p_m)^{8-k}$.
+This binomial tail is not a model of record-based pairings or tie-breakers.
+Expanding gives $Q(p_m)=28p_m^6-48p_m^7+21p_m^8$, hence $Q'(p_m)=168p_m^5(1-p_m)^2>0$ for $0<p_m<1$.
+Under this i.i.d. fixed-$p_m$ proxy, maximizing expected Bo3 win rate and maximizing X--2 probability therefore induce the same deck ordering: the nonlinear transform changes the size of an edge, not the equilibrium support, and does not by itself imply a separate preference for lower-variance decks.
+Pairing by evolving records, draws, tie-breakers, and deck-specific opponent paths could change that ranking, but those mechanisms require a tournament-state model that we leave to future work.
 
 %======================================================================
 \section{Formalization Methodology}\label{sec:methodology}
